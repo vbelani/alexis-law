@@ -1,213 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-CA">
 <head>
-<meta name="viewport" content="width=device-width; initial-scale=1.0;">
-<meta http-equiv='cache-control' content='no-cache'> 
-<meta http-equiv='expires' content='0'> 
-<meta http-equiv='pragma' content='no-cache'>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<link rel="stylesheet" href="main.css">
-
-<!-- For social media - I recommend using FB debugger/developers FB to make sure that they’re flushed after going live with this (https://developers.facebook.com/tools/debug/) -->
-<meta property='og:title' content='Welcome to Alexis Law' />
-<meta property='og:description' content= 'Family and Estate Lawyer'/>
-<meta property='og:image' content='https://---.jpg' />
-
-<!-- Thumbnail for Google Custom Search, Programmable Search Engine -->
-
-<meta name="thumbnail" content="https://---.jpg" />
-
-<!-- Tags for SEO -->
-
-<link rel='canonical' href='https://www.alexislaw.ca/' />
-<link rel='shortlink' href='https://www.alexislaw.ca/' />
-
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-
-<title>Alexis Law - Family and Estate Legal Services</title>
-
-<meta name="title" content="Alexis Law">
-<meta name="DC.title" content="Alexis Law">
-<meta name="description" content="Family and Estate Law Services by Karuna Belani"/>
-<meta name="keywords" content="Family law, Estate law, Lawyer, Vancouver, Alexis Law, lower mainland, Estate Lawyer, Family Lawyer, Karuna, Belani, Karuna Belani" />
-<meta name="robots" content="index,follow"/>
-<meta name="copyright" content="Alexis Law">
-
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alexis Law - Family and Estate Legal Services</title>
+  <meta name="description" content="Family and Estate Law Services in Richmond, British Columbia." />
+  <link rel="canonical" href="https://www.alexislaw.ca/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.alexislaw.ca/" />
+  <meta property="og:title" content="Alexis Law - Family and Estate Legal Services" />
+  <meta property="og:description" content="Family and Estate Law Services in Richmond, British Columbia." />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LegalService",
+    "name": "Alexis Law",
+    "url": "https://www.alexislaw.ca/",
+    "telephone": "+1-778-999-6173",
+    "email": "kbelani@alexislaw.ca",
+    "address": {"@type": "PostalAddress", "streetAddress": "Unit 278 - 13986 Cambie Road", "addressLocality": "Richmond", "addressRegion": "BC", "addressCountry": "CA"}
+  }
+  </script>
 </head>
-
-<header>
-  <div id="header-logo-background" class="desktop-only">
-    <div id="header-logo" class="body-text-font-size bold-text">ALEXIS LAW</div>
-  </div>
-  <nav>
-    <a href="#about-us" class="nav-link link-animation bold-text">ABOUT US</a>
-    <a href="#services" class="nav-link link-animation bold-text">SERVICES</a>
-    <a href="#contact-us" class="nav-link link-animation bold-text">EMAIL</a>
-	<a href="#location" class="nav-link link-animation bold-text">FIND US</a>
-    <a href="tel:7789996173" class="nav-link link-animation bold-text mobile-only"><i class="fa fa-phone"></i> CALL</a>
-    <a href="tel:7789996173" class="nav-link link-animation bold-text desktop-only"><i class="fa fa-phone"></i> 778-999-6173</a>
-  </nav>
-</header>
-
 <body>
+  <svg width="0" height="0" aria-hidden="true"><symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" /></symbol></svg>
+  <header class="bar">
+    <a class="logo" href="#top">Alexis Law</a>
+    <nav class="nav-wide" aria-label="Main">
+      <a href="#about-us">About us</a>
+      <a href="#services">Services</a>
+      <a href="#contact-us">Email</a>
+      <a href="#location">Find us</a>
+      <a href="tel:7789996173"><svg class="icon" aria-hidden="true"><use href="#phone" /></svg>778-999-6173</a>
+    </nav>
+    <a class="nav-call" href="tel:7789996173"><svg class="icon" aria-hidden="true"><use href="#phone" /></svg>Call</a>
+    <details class="menu" id="menu">
+      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" /></svg>Menu</summary>
+      <nav class="nav-narrow" aria-label="Main">
+        <a href="#about-us">About us</a>
+        <a href="#services">Services</a>
+        <a href="#contact-us">Email</a>
+        <a href="#location">Find us</a>
+      </nav>
+    </details>
+  </header>
 
-  <!-- START WELCOME DIV -->
+  <main>
+    <section class="hero" id="top">
+      <h1>Alexis Law</h1>
+      <p class="hero-line">Family and Estate Law Services</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#contact-us">Request a consult</a>
+        <a class="btn btn-line phone-only" href="tel:7789996173">Call now</a>
+      </div>
+    </section>
 
-  <div id="welcome-background-image">
-    <div id="welcome-background-overlay" class="container">
-      <h1 class="welcome-text">ALEXIS LAW</h1>
-      <h2 class="welcome-text">Family and Estate Law Services</h2>
-      <a href="#contact-us" id="welcome-contact-link" class="link-animation welcome-text">REQUEST A CONSULT</a>
-      <a href="tel:7789996173" id="welcome-contact-link" class="link-animation welcome-text mobile-only"><i class="fa fa-phone"></i> CALL NOW</a>
-    </div>
-  </div>
-
-  <!-- END WELCOME DIV -->
-
-  <!-- START ABOUT US DIV -->
-
-  <div id="about-us" class="container nav-anchor">
-    <h3 id="about-us-heading" class="container-heading">ABOUT US</h3>
-    <div id="about-us-body" class="container-body">
-      <img src="images\headshot.jpg" alt="" id="about-us-img" class="body-image body-item-width">
-      <section class="body-text-font-size body-text-spacing">
-        <p>Alexis Law is a young and dynamic Family and Estate Law firm located in Richmond, British Columbia. We focus on all aspects of Family and Estate Law, and understand that family and estate matters can be legally and emotionally challenging and complex. It is our goal to help you through the process with the most efficient and affordable legal representation possible.
-        </p>
-        <h4>Our Approach</h4>
-        <h5>We are, first and foremost, good listeners.</h5>
-        <p>We are experts in the 2 L’s of legal services - Listening and Law. At our initial consults, we will patiently listen to your concerns and issues, before we let our legal expertise drive the conversation forward.
-        </p>
-        <h5>We make the law accessible.</h5>
-        <p>Many individuals choose to self-represent during a legal proceeding. If you choose to do so, you may still need legal assistance. In those instances, we offer unbundled legal services, such as assistance drafting a complex document, representation at a single court hearing, or guidance to point you in the right direction.
-        </p>
-        <h5>We are efficient.</h5>
-        <p>At Alexis Law, we understand that legal matters can be both time consuming and financially stressful. We are mindful of this, and strive for maximum efficiency in our practice to keep your legal costs affordable.
-        </p>
-        <h5>We keep it simple.</h5>
-        <p>We are economical and efficient in both our costs and our words. You won't find any mind bending legalese in our communication, and you'll never need to run for a dictionary. Legal services can be provided in English, Hindi, or Sindhi. 
-        </p>
-      </section>
-      
-    </div>
-  </div>
-
-  <!-- END ABOUT US DIV -->
-
-  <!-- START SERVICES DIV -->
-
-  <div id="services" class="container nav-anchor">
-    <div id="services-us-body" class="container-body body-text-font-size body-text-spacing body-item-width">
-      
-      <!-- 2 Column divide on desktop screens-->
-      <div class="container-body two-column-desktop-only">
-        
-        <div id="family-services" class="services-column">
-          
-          <h3 id="services-heading" class="container-heading">FAMILY SERVICES</h3>
-          
-          <div class="service-box">
-            <h4>Separation and Divorce</h4>
-          </div>
-          <div class="service-box">
-            <h4>Property Division</h4>
-          </div>
-          
-          <div class="service-box">
-            <h4>Spousal Support</h4>
-          </div>
-          
-          <div class="service-box">
-            <h4>Parenting</h4>
-          </div>
-          
-          <div class="service-box">
-            <h4>Guardianship</h4>
-          </div>
-          
-          <div class="service-box">
-            <h4>Child Support</h4>
-          </div>
-          
+    <section class="section section-light" id="about-us">
+      <h2 class="ruled">About us</h2>
+      <div class="intro">
+        <img class="headshot" src="assets/headshot.jpg" width="500" height="500" alt="Portrait of the lawyer at Alexis Law" />
+        <p>Alexis Law is a young and dynamic Family and Estate Law firm located in Richmond, British Columbia. We focus on all aspects of Family and Estate Law, and understand that family and estate matters can be legally and emotionally challenging and complex. It is our goal to help you through the process with the most efficient and affordable legal representation possible.</p>
+      </div>
+      <h3 class="approach-title">Our approach</h3>
+      <div class="approach">
+        <div class="approach-row">
+          <h4>We are, first and foremost, good listeners.</h4>
+          <p>We focus on the 2 L’s of legal services - Listening and Law. At our initial consults, we will patiently listen to your concerns and issues, before we let our legal expertise drive the conversation forward.</p>
         </div>
-        
-        <div id="estate-services" class="services-column">
-          <h3 id="services-heading" class="container-heading">ESTATE SERVICES</h3>
-          <div class="service-box">
-            <h4>Estate Planning and Administration</h4>
-          </div>
-          <div class="service-box">
-            <h4>Wills</h4>
-          </div>
-          <div class="service-box">
-            <h4>Power of Attorney</h4>
-          </div>
-          <div class="service-box">
-            <h4>Representation Agreement</h4>
-          </div>
-          <div class="service-box">
-            <h4>Wills Variation Claims</h4>
-          </div>
-          <div class="service-box">
-            <h4>Committee Applications</h4>
-          </div>
+        <div class="approach-row">
+          <h4>We make the law accessible.</h4>
+          <p>Many individuals choose to self-represent during a legal proceeding. If you choose to do so, you may still need legal assistance. In those instances, we offer unbundled legal services, such as assistance drafting a complex document, representation at a single court hearing, or guidance to point you in the right direction.</p>
+        </div>
+        <div class="approach-row">
+          <h4>We are efficient.</h4>
+          <p>At Alexis Law, we understand that legal matters can be both time consuming and financially stressful. We are mindful of this, and strive for maximum efficiency in our practice to keep your legal costs affordable.</p>
+        </div>
+        <div class="approach-row">
+          <h4>We keep it simple.</h4>
+          <p>We are economical and efficient in both our costs and our words. You won't find any mind bending legalese in our communication, and you'll never need to run for a dictionary. Legal services can be provided in English, Hindi, or Sindhi.</p>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- END SERVICES DIV -->
-
-  <!-- START CONTACT US DIV -->
-
-  <div id="contact-us" class="container nav-anchor">
-    <h3 id="request-consult-heading" class="container-heading desktop-only">MOVE FORWARD WITH ALEXIS LAW</h3>
-    <h3 id="request-consult-heading" class="container-heading mobile-only">REQUEST A CONSULT</h3>
-    <div class="container-body body-text-font-size body-item-width">
-      <div id="contact-form">
-        <form action="https://formsubmit.co/57ff541c25e93e900bb6d789e28a274b " method="POST" id="form" autocomplete="on" enctype="multipart/form-data">
-          <div class="form-control">
-            <label for="name" id="name-label">Name *</label>
-            <input type="name" id="name" placeholder="Enter Full Name" name="name" required>
-          </div>
-
-          <div class="form-control">
-            <label for="email" id="email-label">Email *</label>
-            <input type="email" id="email" placeholder="Enter Email Address" name="email" required>
-          </div>
-
-          <div class="form-control">
-            <label for="subject" id="subject-label">Subject</label>
-            <input type="text" id="subject" placeholder="Subject" name="subject">
-          </div>
-
-          <div class="form-control">
-            <label for="message" id="message-label">Message *</label>
-            <textarea class="message" name="message" id="textarea" placeholder="Disclaimer: Confidential or time-sensitive information should not be sent through this form. The use of the internet or this form for communication with the firm or any individual member of the firm does not establish a lawyer-client relationship. By submitting this form you agree to the above disclaimer."></textarea>
-          </div>
-
-          <div class="form-control">
-            <button type="submit" id="submit" class="submit">Submit Form</button>
-          </div>
-
-        </form>
+    <section class="section section-slate" id="services">
+      <div class="services-grid">
+        <div>
+          <h2 class="ruled">Family services</h2>
+          <ul class="service-list">
+            <li>
+              <h3>Separation and divorce</h3>
+              <p>Advice when you separate, separation agreements, and applications for divorce.</p>
+            </li>
+            <li>
+              <h3>Property division</h3>
+              <p>Dividing family property and family debt when a relationship ends, such as the family home, savings, and pensions.</p>
+            </li>
+            <li>
+              <h3>Spousal support</h3>
+              <p>Whether spousal support is payable, how much, and for how long, and changes to an existing agreement or order.</p>
+            </li>
+            <li>
+              <h3>Parenting</h3>
+              <p>Parental responsibilities and parenting time after separation, and contact with a child for a person who is not a guardian, such as a grandparent.</p>
+            </li>
+            <li>
+              <h3>Guardianship</h3>
+              <p>Who is a child's guardian, and court applications to appoint a guardian or end a guardianship.</p>
+            </li>
+            <li>
+              <h3>Child support</h3>
+              <p>Child support under the child support guidelines, including special or extraordinary expenses, and changes when a parent's income changes.</p>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="ruled">Estate services</h2>
+          <ul class="service-list">
+            <li>
+              <h3>Estate planning, probate and administration</h3>
+              <p>Planning how your estate will pass to the people you choose, and helping an executor apply for a grant of probate and administer the estate.</p>
+            </li>
+            <li>
+              <h3>Wills</h3>
+              <p>A new will or changes to an existing one, including who will be your executor and who will care for your young children.</p>
+            </li>
+            <li>
+              <h3>Enduring power of attorney</h3>
+              <p>An enduring power of attorney names someone to manage your financial and legal affairs, and it continues if you become unable to manage them yourself.</p>
+            </li>
+            <li>
+              <h3>Representation agreement</h3>
+              <p>A representation agreement names someone to make health care and personal care decisions for you if you cannot make them yourself.</p>
+            </li>
+            <li>
+              <h3>Wills variation claims</h3>
+              <p>Claims by a spouse or child who says a will does not make adequate provision for them, under the Wills, Estates and Succession Act.</p>
+            </li>
+            <li>
+              <h3>Committee applications</h3>
+              <p>Court applications under the Patients Property Act to have a person declared incapable and a committee appointed to manage their affairs, their care, or both.</p>
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- END CONTACT US DIV -->
-  
-  
-   <!-- START LOCATION DIV -->
+    <section class="section section-light" id="contact-us">
+      <h2 class="ruled">Request a consult</h2>
+      <form class="form" id="contact-form" action="mailto:kbelani@alexislaw.ca" method="post" enctype="text/plain">
+        <label for="name">Name *</label>
+        <input type="text" id="name" name="name" autocomplete="name" required />
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" />
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" rows="7" required aria-describedby="disclaimer"></textarea>
+        <p class="disclaimer" id="disclaimer">Disclaimer: Confidential or time-sensitive information should not be sent through this form. The use of the internet or this form for communication with the firm or any individual member of the firm does not establish a lawyer-client relationship. By submitting this form you agree to the above disclaimer.</p>
+        <button class="btn btn-ink" type="submit">Continue in your email app</button>
+        <p class="form-status" id="form-status" role="status" tabindex="-1" hidden>If your email app opened, press send there to finish. If it did not, email <a href="mailto:kbelani@alexislaw.ca">kbelani@alexislaw.ca</a> or call <a href="tel:7789996173">778-999-6173</a>.</p>
+      </form>
+      <div class="box location" id="location">
+        <h3>Location</h3>
+        <p>Unit 278 - 13986 Cambie Road, Richmond, British Columbia</p>
+        <p>Meetings by appointment only. Please contact by email or phone.</p>
+        <p>Parking: 2 spots in front, 3 at the back, and 11 visitor spots on the Cambie Road side.</p>
+        <p><a href="mailto:kbelani@alexislaw.ca">kbelani@alexislaw.ca</a></p>
+        <p><a class="phone-link" href="tel:7789996173"><svg class="icon" aria-hidden="true"><use href="#phone" /></svg>778-999-6173</a></p>
+      </div>
+    </section>
+  </main>
 
-  <div id="location" class="container nav-anchor">
-    
-    <h3 id="request-consult-heading" class="container-heading">LOCATION</h3>
-    <div class="container-body body-text-font-size body-item-width">
-      <section class="body-text-font-size body-text-spacing">
-		<p>Meetings by Appointment Only. Please Contact by Email or Phone.</p>
-      </section>
-    </div>
-  </div>
-
-  <!-- END LOCATION US DIV -->
-
+  <footer class="footer">
+    <a class="logo" href="#top">Alexis Law</a>
+    <p>Family and Estate Law Services</p>
+    <p>Richmond, British Columbia</p>
+    <p><a href="tel:7789996173">778-999-6173</a></p>
+    <p><a href="mailto:kbelani@alexislaw.ca">kbelani@alexislaw.ca</a></p>
+    <p>&copy; <span id="year">2026</span> Alexis Law</p>
+  </footer>
+  <script src="site.js"></script>
 </body>
+</html>
