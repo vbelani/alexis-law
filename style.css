@@ -23,11 +23,17 @@
   --display: clamp(2.5rem, 6vw, 3.75rem);
   --title: clamp(1.75rem, 3.2vw, 2.125rem);
   --sub: 1.25rem;
-  --text: 1.0625rem;
+  --text: 1.125rem;
+  --nav: 1.0625rem;
 
   --serif: "Merriweather", Georgia, serif;
   --sans: "Open Sans", Arial, sans-serif;
   --radius: 2px;
+  --rule-gap: 0.4em;
+  --rule-top: 0.17em;
+  --rule-bottom: 0.13em;
+  --link-gap: 0.163em;
+  --link-top: 0.137em;
   --bar: 64px;
 }
 
@@ -37,6 +43,7 @@ html { scroll-padding-top: var(--bar); }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   font-family: var(--sans);
@@ -46,10 +53,13 @@ body {
   background: var(--ground);
 }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.25; }
-h4, label, .btn { font-weight: 600; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.25; }
+h3, h4 { font-size: var(--sub); }
+label { font-weight: 600; }
+p { text-wrap: pretty; }
 
 a { color: inherit; }
+.bar a, .logo, .btn { text-decoration: none; }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 2px;
@@ -57,7 +67,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .bar :focus-visible, .hero :focus-visible, .footer :focus-visible { outline-color: var(--white); }
 .btn-ink:focus-visible { outline-color: var(--ink); }
 
-.icon { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.icon { width: 14px; height: 14px; fill: currentColor; flex: none; }
+.menu .icon { width: 18px; height: 18px; }
+
+/* Bars sit 0.4em from the capitals. Where text-box is not known, the padding takes off the room Merriweather leaves above its capitals and under its baseline. --link-top keeps a top bar link as tall as the logo's two bars. On a screen at 100 percent a mark's offsets are rounded to whole pixels, 0.743em being the capital height, so it draws the same wherever it falls on the page. */
+.logo span, .hero h1, .ruled {
+  text-transform: uppercase;
+  line-height: 1.25;
+  padding: var(--rule-top) 0 var(--rule-bottom);
+  border-top: 4px solid;
+  border-bottom: 4px solid;
+}
+.logo span { display: block; border-width: 2px; }
+@supports (text-box: trim-both cap alphabetic) {
+  :root { --rule-top: var(--rule-gap); --rule-bottom: var(--rule-gap); --link-top: 0.13em; }
+  .logo span, .hero h1, .ruled { text-box: trim-both cap alphabetic; }
+  @media (max-resolution: 1dppx) {
+    .footer .logo span, .hero h1, .ruled { padding: calc(round(var(--rule-gap) + 0.743em, 1px) - 0.743em) 0 round(var(--rule-gap), 1px); }
+  }
+}
 
 .bar {
   position: sticky;
@@ -70,31 +98,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   padding: 0 24px;
   background: var(--ink);
   color: var(--white);
+  font-size: var(--nav);
+  font-weight: 600;
 }
 .logo {
   font-family: var(--serif);
+  font-size: var(--nav);
   font-weight: 700;
-  text-transform: uppercase;
-  text-decoration: none;
   white-space: nowrap;
-  padding: 4px 16px;
+  padding: 8px 24px;
   border-radius: 999px;
   background: var(--white);
   color: var(--ink);
 }
 .nav-wide { margin-left: auto; display: flex; align-items: center; gap: 32px; }
-.nav-wide a, .nav-call {
+.nav-wide a, .nav-call span, .menu summary span {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
-  text-decoration-color: transparent;
-  transition: text-decoration-color 0.2s;
+  padding: var(--link-top) 0 var(--link-gap);
+  line-height: 1.25;
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid;
 }
-.nav-wide a:hover { text-decoration-color: currentColor; }
+.nav-wide a:hover { color: var(--mist); }
 .nav-call, .menu { display: none; }
 
 .hero {
@@ -103,15 +130,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   color: var(--white);
   background: linear-gradient(var(--veil), var(--veil)), url("assets/mountains.jpg") center / cover;
 }
-.hero h1 {
-  display: inline-block;
-  font-size: var(--display);
-  text-transform: uppercase;
-  border-top: 4px solid;
-  border-bottom: 4px solid;
-  padding: 8px 0;
-}
-.hero-line { font-size: var(--title); margin: 24px 0 48px; text-wrap: balance; }
+.hero h1 { display: inline-block; font-size: var(--display); }
+.hero-line { font-size: var(--title); line-height: 1.25; margin: 24px 0 48px; text-wrap: balance; }
 .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
 
 .btn {
@@ -124,7 +144,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   border-radius: var(--radius);
   font: inherit;
   font-weight: 600;
-  text-decoration: none;
+  line-height: 1.25;
   cursor: pointer;
 }
 .btn-light { background: var(--white); border-color: var(--white); color: var(--ink); min-width: 240px; }
@@ -136,35 +156,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .phone-only { display: none; }
 
 .section { padding: 96px 24px; }
-.section > * { max-width: 1080px; margin-left: auto; margin-right: auto; }
-.section-light { background: var(--ground); color: var(--ink); }
+.section > * { max-width: 960px; margin-left: auto; margin-right: auto; }
 .section-slate { background: var(--slate); color: var(--white); }
 
-.ruled {
-  display: table;
-  font-size: var(--title);
-  border-top: 4px solid;
-  border-bottom: 4px solid;
-  padding: 4px 0;
-  margin-bottom: 48px;
-}
-.section > .ruled { margin-left: auto; margin-right: auto; }
+.ruled { width: fit-content; font-size: var(--title); text-align: center; margin: 0 auto 48px; }
 
-.intro { max-width: 680px; text-align: center; }
+.intro, .form, .location { max-width: 680px; }
+.intro { text-align: center; }
 .headshot { width: 240px; height: auto; border: 8px solid var(--ink); display: block; margin: 0 auto 24px; }
 .intro p { font-size: var(--sub); }
-.approach-title { font-size: var(--sub); text-align: center; margin-top: 96px; margin-bottom: 24px; }
-.approach { max-width: 960px; border-bottom: 1px solid var(--slate); }
-.approach-row { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; padding: 24px 0; border-top: 1px solid var(--slate); }
-.approach-row h4 { font-family: var(--serif); font-weight: 700; font-size: var(--sub); line-height: 1.25; }
+.intro p, .location p { text-wrap: balance; }
+.approach-title { text-align: center; margin-top: 96px; margin-bottom: 24px; }
+.approach { border-bottom: 1px solid var(--slate); }
+.approach-row { display: grid; grid-template-columns: 1fr 2fr; align-items: baseline; gap: 48px; padding: 24px 0; border-top: 1px solid var(--slate); }
 
-.services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-.services-grid .ruled { margin-left: auto; margin-right: auto; }
+.services-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto repeat(6, 1fr); gap: 0 32px; }
+@supports (grid-template-rows: subgrid) {
+  .services-grid > div, .service-list { display: grid; grid-template-rows: subgrid; }
+  .services-grid > div { grid-row: span 7; }
+  .service-list { grid-row: span 6; }
+}
 .service-list { list-style: none; border-bottom: 1px solid var(--mist); }
 .service-list li { padding: 16px 0; border-top: 1px solid var(--mist); }
-.service-list h3 { font-size: var(--sub); margin-bottom: 4px; }
+.service-list h3 { margin-bottom: 4px; }
 
-.form, .location { max-width: 680px; }
 .form { display: grid; gap: 8px; }
 .form label:not(:first-child) { margin-top: 16px; }
 .form input, .form textarea {
@@ -181,11 +196,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .disclaimer { margin: 16px 0; }
 .form .btn { justify-self: start; }
 .form-status { font-weight: 600; }
-.box { background: var(--mist); padding: 24px; }
-.location { margin-top: 48px; text-align: center; }
-.location h3 { font-size: var(--sub); margin-bottom: 16px; }
+.location { margin-top: 48px; padding: 24px; background: var(--mist); text-align: center; }
+.location h3 { margin-bottom: 16px; }
 .location p + p { margin-top: 16px; }
-.phone-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.phone-link { display: inline-flex; align-items: center; gap: 8px; }
 
 .footer { background: var(--ink); color: var(--white); padding: 48px 24px; text-align: center; }
 .footer .logo { display: inline-block; margin-bottom: 16px; }
@@ -195,19 +209,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 @media (max-width: 768px) {
   .nav-wide { display: none; }
-  .nav-call { display: inline-flex; margin-left: auto; min-height: 44px; }
+  .nav-call { display: inline-flex; align-items: center; margin-left: auto; min-height: 44px; }
   .menu { display: block; }
   .menu summary {
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 8px;
     min-height: 44px;
-    font-weight: 600;
     cursor: pointer;
   }
   .menu summary::-webkit-details-marker { display: none; }
-  .menu .icon { width: 24px; height: 24px; }
   .nav-narrow {
     position: absolute;
     top: var(--bar);
@@ -217,19 +228,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     border-top: 1px solid var(--slate);
     padding: 8px 0 16px;
   }
-  .nav-narrow a { display: block; padding: 8px 24px; min-height: 44px; font-weight: 600; text-decoration: none; }
+  .nav-narrow a { display: block; padding: 8px 24px; min-height: 44px; }
+  .footer p a, .location p a { display: inline-flex; align-items: center; min-height: 44px; }
+  .location { padding-bottom: 16px; }
+  .footer p:has(a), .footer p:last-child, .location p:has(a) { margin-top: 8px; }
+  .footer p:has(a) + p:has(a), .location p:has(a) + p:has(a) { margin-top: 0; }
   .phone-only { display: inline-flex; }
   .section, .hero { padding-top: 48px; padding-bottom: 48px; }
   .approach-row, .services-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-rows: none; gap: 48px; }
+  .services-grid > div, .service-list { display: block; }
   .approach-row { gap: 8px; }
   .approach-title { margin-top: 48px; }
-  .intro p { font-size: var(--text); }
+  .intro p { font-size: var(--text); text-wrap: pretty; }
   .ruled { margin-bottom: 24px; }
 }
 
 @media (max-width: 480px) {
-  .bar { gap: 16px; padding: 0 16px; }
-  .logo { padding: 4px 8px; }
-  .section, .hero, .footer { padding-left: 16px; padding-right: 16px; }
+  .bar { gap: 8px; padding: 0 16px; }
+  .logo { padding: 8px 16px; }
+  .section, .hero, .footer, .nav-narrow a { padding-left: 16px; padding-right: 16px; }
   .hero-actions .btn, .form .btn { width: 100%; }
 }

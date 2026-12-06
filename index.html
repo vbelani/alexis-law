@@ -24,9 +24,9 @@
   </script>
 </head>
 <body>
-  <svg width="0" height="0" aria-hidden="true"><symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" /></symbol></svg>
+  <svg width="0" height="0" aria-hidden="true"><symbol id="phone" viewBox="3 3 18 18"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" /></symbol></svg>
   <header class="bar">
-    <a class="logo" href="#top">Alexis Law</a>
+    <a class="logo" href="#top"><span>Alexis Law</span></a>
     <nav class="nav-wide" aria-label="Main">
       <a href="#about-us">About us</a>
       <a href="#services">Services</a>
@@ -34,9 +34,9 @@
       <a href="#location">Find us</a>
       <a href="tel:7789996173"><svg class="icon" aria-hidden="true"><use href="#phone" /></svg>778-999-6173</a>
     </nav>
-    <a class="nav-call" href="tel:7789996173"><svg class="icon" aria-hidden="true"><use href="#phone" /></svg>Call</a>
+    <a class="nav-call" href="tel:7789996173"><span><svg class="icon" aria-hidden="true"><use href="#phone" /></svg>Call</span></a>
     <details class="menu" id="menu">
-      <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" /></svg>Menu</summary>
+      <summary><span><svg class="icon" viewBox="3 3 18 18" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" /></svg>Menu</span></summary>
       <nav class="nav-narrow" aria-label="Main">
         <a href="#about-us">About us</a>
         <a href="#services">Services</a>
@@ -56,7 +56,7 @@
       </div>
     </section>
 
-    <section class="section section-light" id="about-us">
+    <section class="section" id="about-us">
       <h2 class="ruled">About us</h2>
       <div class="intro">
         <img class="headshot" src="assets/headshot.jpg" width="500" height="500" alt="Portrait of the lawyer at Alexis Law" />
@@ -87,7 +87,7 @@
       <div class="services-grid">
         <div>
           <h2 class="ruled">Family services</h2>
-          <ul class="service-list">
+          <ul class="service-list" role="list">
             <li>
               <h3>Separation and divorce</h3>
               <p>Advice when you separate, separation agreements, and applications for divorce.</p>
@@ -116,22 +116,22 @@
         </div>
         <div>
           <h2 class="ruled">Estate services</h2>
-          <ul class="service-list">
+          <ul class="service-list" role="list">
             <li>
-              <h3>Estate planning, probate and administration</h3>
+              <h3>Estate planning, probate, and administration</h3>
               <p>Planning how your estate will pass to the people you choose, and helping an executor apply for a grant of probate and administer the estate.</p>
             </li>
             <li>
               <h3>Wills</h3>
-              <p>A new will or changes to an existing one, including who will be your executor and who will care for your young children.</p>
+              <p>A new will or changes to an existing one, including who receives your property, who will be your executor, and who will care for your young children.</p>
             </li>
             <li>
               <h3>Enduring power of attorney</h3>
-              <p>An enduring power of attorney names someone to manage your financial and legal affairs, and it continues if you become unable to manage them yourself.</p>
+              <p>Naming someone to manage your financial and legal affairs, who can continue to act if you become unable to manage them yourself.</p>
             </li>
             <li>
               <h3>Representation agreement</h3>
-              <p>A representation agreement names someone to make health care and personal care decisions for you if you cannot make them yourself.</p>
+              <p>Naming someone to make health care and personal care decisions for you if you cannot make them yourself.</p>
             </li>
             <li>
               <h3>Wills variation claims</h3>
@@ -146,7 +146,7 @@
       </div>
     </section>
 
-    <section class="section section-light" id="contact-us">
+    <section class="section" id="contact-us">
       <h2 class="ruled">Request a consult</h2>
       <form class="form" id="contact-form" action="mailto:kbelani@alexislaw.ca" method="post" enctype="text/plain">
         <label for="name">Name *</label>
@@ -154,12 +154,12 @@
         <label for="subject">Subject</label>
         <input type="text" id="subject" name="subject" />
         <label for="message">Message *</label>
-        <textarea id="message" name="message" rows="7" required aria-describedby="disclaimer"></textarea>
+        <textarea id="message" name="message" rows="7" maxlength="1000" required aria-describedby="disclaimer"></textarea>
         <p class="disclaimer" id="disclaimer">Disclaimer: Confidential or time-sensitive information should not be sent through this form. The use of the internet or this form for communication with the firm or any individual member of the firm does not establish a lawyer-client relationship. By submitting this form you agree to the above disclaimer.</p>
         <button class="btn btn-ink" type="submit">Continue in your email app</button>
         <p class="form-status" id="form-status" role="status" tabindex="-1" hidden>If your email app opened, press send there to finish. If it did not, email <a href="mailto:kbelani@alexislaw.ca">kbelani@alexislaw.ca</a> or call <a href="tel:7789996173">778-999-6173</a>.</p>
       </form>
-      <div class="box location" id="location">
+      <div class="location" id="location">
         <h3>Location</h3>
         <p>Unit 278 - 13986 Cambie Road, Richmond, British Columbia</p>
         <p>Meetings by appointment only. Please contact by email or phone.</p>
@@ -171,7 +171,7 @@
   </main>
 
   <footer class="footer">
-    <a class="logo" href="#top">Alexis Law</a>
+    <a class="logo" href="#top"><span>Alexis Law</span></a>
     <p>Family and Estate Law Services</p>
     <p>Richmond, British Columbia</p>
     <p><a href="tel:7789996173">778-999-6173</a></p>
